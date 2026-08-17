@@ -2,9 +2,10 @@ class HomePage {
   constructor(page) {
     this.page = page;
  
-    this.logo = page.locator('#Layer_2');
+    this.logo = page.getByRole('button', { name: 'Garnet hill logo' });
     this.searchInput = page.getByPlaceholder('What can we help you find?');
-   // this.heroShopDressesButton = page.getByRole('link', { name: 'Shop Dresses' });
+    this.heroShopDressesLink = page.getByRole('link', { name: /ease comes naturally/i });
+
   }
  
 async goto() {
