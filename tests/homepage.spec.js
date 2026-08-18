@@ -1,37 +1,31 @@
-// @ts-check
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../fixtures/fixtures');
 const { HomePage } = require('../Pages/HomePage');
 
 
 test.describe('Homepage', () => {
-  test.beforeEach(async ({ page }) => {
-    const homePage = new HomePage(page);
+  test.beforeEach(async ({ page, homePage }) => {
     await homePage.goto();
   });
 
 
 
-  test('TC-HP-01: Homepage loads successfully', async ({ page }) => {
-    const homePage = new HomePage(page);
+  test('TC-HP-01: Homepage loads successfully', async ({ page , homePage }) => {
     await expect(homePage.logo).toBeVisible();
   });
 
-  test('TC-HP-02: Logo is displayed and clicking it navigates home', async ({ page }) => {
-    const homePage = new HomePage(page);
+  test('TC-HP-02: Logo is displayed and clicking it navigates home', async ({ page, homePage }) => {
     await homePage.clickLogo();
     await expect(page).toHaveURL('https://certwcs.garnethill.com/');
   });
 
 
-  test('TC-HP-04: Search returns relevant results for a valid keyword', async ({ page }) => {
-    const homePage = new HomePage(page);
+  test('TC-HP-04: Search returns relevant results for a valid keyword', async ({ page, homePage }) => {
     await homePage.search('dress');
     const results = page.locator('.c-product-item');
     await expect(results.first()).toBeVisible();
   });
 
-  test('TC-HP-05: Search with no matching results shows a graceful message ', async ({ page }) => {
-    const homePage = new HomePage(page);
+  test('TC-HP-05: Search with no matching results shows a graceful message ', async ({ page, homePage }) => {
     await homePage.search('------');
 
     
