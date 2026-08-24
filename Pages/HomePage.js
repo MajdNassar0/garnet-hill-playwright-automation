@@ -12,6 +12,7 @@ async goto() {
   const url = process.env.BASE_URL || 'https://certwcs.garnethill.com/';
   await this.page.goto(url);
 }
+
  
   async clickLogo() {
     await this.logo.click();

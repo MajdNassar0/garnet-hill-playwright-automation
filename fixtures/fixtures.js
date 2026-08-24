@@ -1,12 +1,17 @@
 const base = require('@playwright/test');
 const { HomePage } = require('../Pages/HomePage');
+const { Account } = require('../Pages/Account');
 
-// هون عم "نمدد" الـ test الأساسي ونضيفله homePage كـ fixture جديد
 const test = base.test.extend({
   homePage: async ({ page }, use) => {
     const homePage = new HomePage(page);
-    await use(homePage); // هيك منعطي الـ homePage جاهز لأي test بيستخدمه
+    await use(homePage); 
   },
+  account: async({page},use)=>{
+    const account =new Account(page);
+    await use(account);
+  }
+
 });
 
 module.exports = { test, expect: base.expect };
