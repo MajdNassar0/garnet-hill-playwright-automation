@@ -10,7 +10,6 @@ class Account {
     this.forgotPasswordLink = page.locator('.c-login__forgot-password a');
     this.showPasswordToggle = page.locator('a[data-analytics-name="toggle_password_text"]');
     this.loginErrorMessage = page.getByText(/email\/password you entered is not correct/i);
-    // TC-ACC-06 / TC-ACC-07: رسائل أدق حسب نوع الخطأ (تأكدي من النص الحقيقي أول تشغيل)
     this.invalidPasswordError = page.getByText(/please enter current password/i);
     this.invalidEmailFormatError = page.getByText(/please enter email address in a valid format/i);
 
@@ -35,8 +34,6 @@ class Account {
     this.forgotPasswordSubmitButton = page.getByRole('button', { name: /submit|send|continue/i });
     this.resetEmailSentConfirmation = page.getByText(/email has been sent|check your email|reset link/i);
 
-    // ---- Reset Password flow (from emailed link) ----
-    // TODO: نفس الشي، بتحتاج HTML صفحة "Set New Password" الحقيقية
     this.newPasswordInput = page.locator('#logonPassword');
     this.confirmNewPasswordInput = page.locator('#logonPasswordVerify');
     this.resetPasswordSubmitButton = page.getByRole('button', { name: /submit|save|continue/i });
@@ -44,11 +41,10 @@ class Account {
   }
 
   async goto() {
-    const base = process.env.BASE_URL || 'https://certwcs.garnethill.com/';
-    const baseUrl = new URL(base);
+    const baseUrl = new URL(process.env.BASE_URL);
 
     const targetUrl = new URL('/UserLogonView', baseUrl.origin);
-    targetUrl.search = baseUrl.search; // نحافظ على ?aka_bypass=...
+    targetUrl.search = baseUrl.search; 
 
     await this.page.goto(targetUrl.toString());
     await this.emailInput.waitFor({ state: 'visible' });
@@ -74,11 +70,7 @@ class Account {
     await this.signUpContinueButton.click();
   }
 
-  async requestPasswordReset(email) {
-    await this.forgotPasswordLink.click();
-    await this.forgotPasswordEmailInput.fill(email);
-    await this.forgotPasswordSubmitButton.click();
-  }
+ 
 }
 
 module.exports = { Account };

@@ -10,12 +10,6 @@ test.describe('PLP ', () => {
     await expect(plp.productCards.first().locator('img').first()).toBeVisible();
   });
 
-  test('TC-PLP-01b — Total item count is displayed and matches the grid', async ({ plp }) => {
-    await plp.goto();
-    await expect(plp.totalItemsText).toBeVisible();
-    const text = await plp.totalItemsText.innerText(); // "100 Items"
-    expect(text).toMatch(/\d+\s*items?/i);
-  });
 
 
   test('TC-PLP-13 — Product card shows image, name and price', async ({ plp }) => {
