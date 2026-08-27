@@ -9,6 +9,30 @@ test.describe('PLP ', () => {
     expect(count).toBeGreaterThan(0);
     await expect(plp.productCards.first().locator('img').first()).toBeVisible();
   });
+  
+test('TC-PLP-02 Filter by size', async ({ plp }) => {
+  await plp.goto();
+  const count0 = await plp.productCards.count();
+  await plp.applySizeFilter('M');
+
+  const checkbox = plp.page.getByRole('checkbox', { name: /^M\s/ });
+await expect(checkbox).toBeChecked();
+
+  const count = await plp.productCards.count();
+  expect(count).toBeLessThanOrEqual(count0);
+});
+
+test('TC-PLP-03 Filter by colo', async ({ plp }) => {
+  await plp.goto();
+  const count0 = await plp.productCards.count();
+  await plp.applySizeFilter('Black')
+
+  const checkbox = plp.page.getByRole('checkbox', { name: /^Black\s/ });
+await expect(checkbox).toBeChecked();
+
+  const count = await plp.productCards.count();
+  expect(count).toBeLessThanOrEqual(count0);
+});
 
 
 
