@@ -12,8 +12,6 @@ class PLPPage {
     this.pageTitle = page.locator('#mainContentTitle'); 
     this.totalItemsText = page.locator('.total-number-of-products');
 
-    // ---- Filter ----
-
     
   }
 
