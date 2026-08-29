@@ -1,6 +1,6 @@
 import { test, expect } from '../fixtures/fixtures';
 
-test.describe('PLP ', () => {
+test.describe('PLP', () => {
 
   test('TC-PLP-01 — PLP loads with product grid', async ({ plp }) => {
     await plp.goto();
@@ -10,31 +10,29 @@ test.describe('PLP ', () => {
     await expect(plp.productCards.first().locator('img').first()).toBeVisible();
   });
   
-test('TC-PLP-02 Filter by size', async ({ plp }) => {
-  await plp.goto();
-  const count0 = await plp.productCards.count();
-  await plp.applySizeFilter('M');
+  test('TC-PLP-02 Filter by size', async ({ plp }) => {
+    await plp.goto();
+    const count0 = await plp.productCards.count();
+    await plp.applyFilter('M');
 
-  const checkbox = plp.page.getByRole('checkbox', { name: /^M\s/ });
-await expect(checkbox).toBeChecked();
+    const checkbox = plp.page.getByRole('checkbox', { name: /^M\s/ });
+    await expect(checkbox).toBeChecked();
 
-  const count = await plp.productCards.count();
-  expect(count).toBeLessThanOrEqual(count0);
-});
+    const count = await plp.productCards.count();
+    expect(count).toBeLessThanOrEqual(count0);
+  });
 
-test('TC-PLP-03 Filter by colo', async ({ plp }) => {
-  await plp.goto();
-  const count0 = await plp.productCards.count();
-  await plp.applySizeFilter('Black')
+  test('TC-PLP-03 Filter by color', async ({ plp }) => {
+    await plp.goto();
+    const count0 = await plp.productCards.count();
+    await plp.applyFilter('Black');
 
-  const checkbox = plp.page.getByRole('checkbox', { name: /^Black\s/ });
-await expect(checkbox).toBeChecked();
+    const checkbox = plp.page.getByRole('checkbox', { name: /^Black\s/ });
+    await expect(checkbox).toBeChecked();
 
-  const count = await plp.productCards.count();
-  expect(count).toBeLessThanOrEqual(count0);
-});
-
-
+    const count = await plp.productCards.count();
+    expect(count).toBeLessThanOrEqual(count0);
+  });
 
   test('TC-PLP-13 — Product card shows image, name and price', async ({ plp }) => {
     await plp.goto();

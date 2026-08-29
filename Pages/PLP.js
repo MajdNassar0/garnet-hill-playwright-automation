@@ -11,12 +11,10 @@ class PLPPage {
     // ---- Header / count ----
     this.pageTitle = page.locator('#mainContentTitle'); 
     this.totalItemsText = page.locator('.total-number-of-products');
-
-    
   }
 
   async goto(categoryPath = '/clothing/categories/dresses/') {
-    const baseUrl = new URL(process.env.BASE_URL );
+    const baseUrl = new URL(process.env.BASE_URL);
     const targetUrl = new URL(categoryPath, baseUrl.origin);
     targetUrl.search = baseUrl.search; 
 
@@ -24,30 +22,12 @@ class PLPPage {
     await this.productGrid.waitFor({ state: 'visible' });
   }
 
-  async applySizeFilter(size) {
-  const checkbox = this.page.getByRole('checkbox', { 
-    name: new RegExp(`^${size}\\s`) 
-  });
-  await checkbox.check();
-}
-
-  async applyColorFilter(color){
-  const checkbox = this.page.getByRole('checkbox', { 
-    name: new RegExp(`^${color}\\s`)
-  });
-  await checkbox.check();
-}
-
-  async applyMatarialFilter(Material){
+  async applyFilter(filterOption) {
     const checkbox = this.page.getByRole('checkbox', { 
-    name: new RegExp(`^${Material}\\s`)
-  });
-  await checkbox.check();
+      name: new RegExp(`^${filterOption}\\s`) 
+    });
+    await checkbox.check();
   }
-
-
-
- 
 }
 
 module.exports = { PLPPage };
