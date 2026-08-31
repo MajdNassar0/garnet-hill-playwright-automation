@@ -3,6 +3,7 @@ const { HomePage } = require('../Pages/HomePage');
 
 
 test.describe('Homepage', () => {
+  
   test.beforeEach(async ({ page, homePage }) => {
     await homePage.goto();
   });

@@ -3,6 +3,9 @@ const { HomePage } = require('../Pages/HomePage');
 const { Account } = require('../Pages/Account');
 const { PLPPage } = require('../Pages/PLP.js');
 const { PDPPage } = require('../Pages/PDP.js');
+const { CartPage } = require('../Pages/CartPage.js');
+const { CheckoutPage } = require('../Pages/Checkout.js');
+
 
 
 
@@ -20,6 +23,12 @@ const test = base.test.extend({
 },
   pdp: async ({ page }, use) => {
   await use(new PDPPage(page));
+},
+cart: async ({ page }, use) => {
+  await use(new CartPage(page));
+}
+checkout: async ({ page }, use) => {
+  await use(new CheckoutPage(page));
 }
 
 

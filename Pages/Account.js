@@ -2,7 +2,6 @@ class Account {
   constructor(page) {
     this.page = page;
 
-    // ---- Login form ----
     this.emailInput = page.locator('#email');
     this.passwordInput = page.locator('#password');
     this.rememberMeCheckbox = page.locator('#rememberMe');
@@ -13,7 +12,6 @@ class Account {
     this.invalidPasswordError = page.getByText(/please enter current password/i);
     this.invalidEmailFormatError = page.getByText(/please enter email address in a valid format/i);
 
-    // ---- Sign Up form ----
     this.signUpLink = page.getByRole('button', { name: 'Create an Account' });
     this.signUpEmailInput = page.locator('#logonId');
     this.signUpPasswordInput = page.locator('#logonPassword');
@@ -21,15 +19,11 @@ class Account {
     this.signUpEmailOptInCheckbox = page.locator('#field-FHRTBSSKWK6Q812OIXUCJ7UIU2V0DGYWDE0K');
     this.signUpContinueButton = page.getByRole('button', { name: 'Continue' });
 
-    // TC-ACC-02: إيميل مسجّل مسبقاً
     this.emailAlreadyExistsError = page.getByText(/already registered|already exists|already have an account/i);
-    // TC-ACC-03: باسورد ضعيف — TODO: أكدي النص الحقيقي من الموقع، هاد تخمين معقول بالانجليزي
     this.weakPasswordError = page.getByText(/password must|password requirements|at least \d+ characters/i);
-    // TC-ACC-04: حقول فاضية (fallback عام لأي رسالة required)
     this.requiredFieldError = page.getByText(/required|please enter/i);
 
-    // ---- Forgot Password flow ----
-    // TODO: هاي التخمينات لسه ما تأكدت — بدنا HTML صفحة Forgot Password الحقيقية
+
     this.forgotPasswordEmailInput = page.locator('#logonId, #email');
     this.forgotPasswordSubmitButton = page.getByRole('button', { name: /submit|send|continue/i });
     this.resetEmailSentConfirmation = page.getByText(/email has been sent|check your email|reset link/i);
