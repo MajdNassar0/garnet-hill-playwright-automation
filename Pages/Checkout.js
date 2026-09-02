@@ -38,5 +38,6 @@ class CheckoutPage {
 
  
 }
+}
 
 module.exports = { CheckoutPage };

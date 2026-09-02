@@ -26,7 +26,7 @@ const test = base.test.extend({
 },
 cart: async ({ page }, use) => {
   await use(new CartPage(page));
-}
+},
 checkout: async ({ page }, use) => {
   await use(new CheckoutPage(page));
 }
